@@ -406,7 +406,7 @@ footer p + p {
   }
 
   .menu-list li {
-    flex: 1 1 calc(33.333% - 0.65rem);
+    flex: 1 1 calc(33.333% - 0.6rem);
   }
 
   .about-grid {
