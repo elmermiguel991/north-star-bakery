@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
   <header>
@@ -29,16 +30,18 @@
     <p class="intro-text">Planning a family gathering, ordering bread for the weekend, or have a general question? Send us a request using the form below.</p>
     <section>
       <h2>Inquiry and Pre-Order Form</h2>
-      <form action="#" method="post">
+      <form id="inquiry-form" action="#" method="post" novalidate>
         <fieldset>
           <legend>Contact Information</legend>
           <div class="form-group">
             <label for="customer-name">Name:</label>
             <input type="text" id="customer-name" name="customerName" required minlength="2" placeholder="Your full name">
+            <span id="customer-name-error" class="error-message" role="alert" aria-live="polite"></span>
           </div>
           <div class="form-group">
             <label for="customer-email">Email:</label>
             <input type="email" id="customer-email" name="customerEmail" required placeholder="you@example.com">
+            <span id="customer-email-error" class="error-message" role="alert" aria-live="polite"></span>
           </div>
         </fieldset>
         <fieldset>
@@ -46,6 +49,7 @@
           <div class="form-group">
             <label for="pickup-date">Pickup Date:</label>
             <input type="date" id="pickup-date" name="pickupDate" required>
+            <span id="pickup-date-error" class="error-message" role="alert" aria-live="polite"></span>
           </div>
           <div class="form-group">
             <label for="request-type">Request Type:</label>
@@ -55,16 +59,19 @@
               <option value="event-order">Event or Catering Inquiry</option>
               <option value="general-question">General Question</option>
             </select>
+            <span id="request-type-error" class="error-message" role="alert" aria-live="polite"></span>
           </div>
           <div class="form-group">
             <label for="item-details">Item Details / Message:</label>
             <textarea id="item-details" name="itemDetails" rows="4" cols="40" required placeholder="Tell us which breads, pastries, or cakes you would like, or ask your question."></textarea>
+            <span id="item-details-error" class="error-message" role="alert" aria-live="polite"></span>
           </div>
           <div class="form-group">
             <label for="allergy-notes">Allergy Notes (if applicable):</label>
             <input type="text" id="allergy-notes" name="allergyNotes" placeholder="e.g., tree nuts, sesame, dairy">
           </div>
         </fieldset>
+        <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
         <button type="submit">Submit Request</button>
       </form>
     </section>
